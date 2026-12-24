@@ -2,11 +2,16 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.className='light'}catch(e){}</script>
 <title>Marine, coastal &amp; climate jobs</title><style>
-:root{--bg:#fbfbfa;--card:#fff;--text:#1a1a18;--muted:#6b6b66;--line:#e3e2dd;--accent:#2b5f8a;
---accent-soft:#eaf1f7;--ok:#2f6b45;--ok-soft:#e6f0e9;--warn:#8a5a1b;--warn-soft:#f8efdf;--bad:#9b2f2f;--bad-soft:#f8e6e6}
-@media(prefers-color-scheme:dark){:root{--bg:#16171a;--card:#1e2024;--text:#e8e8e5;--muted:#9a9a94;--line:#32353b;
---accent:#7fb0d8;--accent-soft:#223240;--ok:#8fd0a6;--ok-soft:#1e2c23;--warn:#e0b476;--warn-soft:#2e2619;--bad:#e79a9a;--bad-soft:#3a2222}}
+:root{color-scheme:dark;--bg:#16171a;--card:#1e2024;--text:#e8e8e5;--muted:#9a9a94;--line:#32353b;
+--accent:#7fb0d8;--accent-soft:#223240;--ok:#8fd0a6;--ok-soft:#1e2c23;--warn:#e0b476;--warn-soft:#2e2619;--bad:#e79a9a;--bad-soft:#3a2222;
+--code:#2a2238;--code-text:#c3a8ea}
+html.light{color-scheme:light;--bg:#fbfbfa;--card:#fff;--text:#1a1a18;--muted:#6b6b66;--line:#e3e2dd;--accent:#2b5f8a;
+--accent-soft:#eaf1f7;--ok:#2f6b45;--ok-soft:#e6f0e9;--warn:#8a5a1b;--warn-soft:#f8efdf;--bad:#9b2f2f;--bad-soft:#f8e6e6;
+--code:#efe9f7;--code-text:#5b3f8a}
+.theme{position:absolute;top:24px;right:20px;font:inherit;font-size:.82rem;padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.wrap{position:relative}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
@@ -28,8 +33,7 @@ td.role a{color:var(--accent);text-decoration:none;font-weight:560}td.role a:hov
 .badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.73rem;font-weight:600;white-space:nowrap;cursor:default}
 .b-new{background:var(--ok-soft);color:var(--ok)}.b-n{background:var(--accent-soft);color:var(--accent)}
 .b-warn{background:var(--warn-soft);color:var(--warn)}.b-bad{background:var(--bad-soft);color:var(--bad)}
-.b-code{background:#efe9f7;color:#5b3f8a}.b-nocode{background:var(--ok-soft);color:var(--ok)}
-@media(prefers-color-scheme:dark){.b-code{background:#2a2238;color:#c3a8ea}}
+.b-code{background:var(--code);color:var(--code-text)}.b-nocode{background:var(--ok-soft);color:var(--ok)}
 .b-lang{background:transparent;border:1px solid var(--line);color:var(--text)}
 details.legend{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:14px 0;font-size:.87rem}
 details.legend summary{cursor:pointer;font-weight:600}
@@ -40,6 +44,7 @@ a.mail{color:var(--accent)}
 .hidden{display:none!important}
 </style></head><body><div class="wrap">
 
+<button class="theme" id="theme" type="button">Light mode</button>
 <h1>Marine, coastal &amp; climate jobs</h1>
 <div class="updated">Last updated: <time datetime="2026-12-24T19:12:52.790Z">24 December 2026 at 19:12 UTC</time></div>
 <div class="sub">Entry-level jobs, PhDs, theses, internships and student jobs in marine science, coastal, climate risk, GIS, marine biology and paleoclimate. Updated weekly.</div>
@@ -5467,6 +5472,12 @@ a.mail{color:var(--accent)}
 <footer>Sources: LinkedIn (public job search), StepStone, EURAXESS, NF-POGO Alumni Network (NANO), hh.ru, and the career pages of German marine research institutes (AWI, GEOMAR, Hereon, ZMT, IOW, MARUM, Senckenberg, BSH). Collected automatically once a week; a posting may already be closed. Not affiliated with any of these sites. Contact: <a class="mail" data-u="rene.xian" data-d="gmail.com" href="#">rene.xian [at] gmail.com</a></footer>
 </div>
 <script>
+(function(){
+ var b=document.getElementById('theme'),h=document.documentElement;
+ function label(){b.textContent=h.classList.contains('light')?'Dark mode':'Light mode';}
+ b.addEventListener('click',function(){h.classList.toggle('light');try{localStorage.setItem('theme',h.classList.contains('light')?'light':'dark')}catch(e){}label();});
+ label();
+})();
 (function(){
  [].forEach.call(document.querySelectorAll('a.mail'),function(a){var m=a.getAttribute('data-u')+'@'+a.getAttribute('data-d');a.href='mailto:'+m;a.textContent=m;});
 })();
