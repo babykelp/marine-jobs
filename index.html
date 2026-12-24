@@ -36,12 +36,14 @@ details.legend summary{cursor:pointer;font-weight:600}
 details.legend li{margin:4px 0}
 footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.83rem}
 .report{font-size:.73rem;color:var(--muted);text-decoration:none;margin-left:4px;align-self:center}.report:hover{color:var(--accent);text-decoration:underline}
+a.mail{color:var(--accent)}
 .hidden{display:none!important}
 </style></head><body><div class="wrap">
 
 <h1>Marine, coastal &amp; climate jobs</h1>
 <div class="updated">Last updated: <time datetime="2026-12-24T19:12:52.790Z">24 December 2026 at 19:12 UTC</time></div>
 <div class="sub">Entry-level jobs, PhDs, theses, internships and student jobs in marine science, coastal, climate risk, GIS, marine biology and paleoclimate. Updated weekly.</div>
+<div class="sub">Maintained by <a class="mail" data-u="rene.xian" data-d="gmail.com" href="#">rene.xian [at] gmail.com</a> - questions, ideas or a source to add? Write me.</div>
 <div class="sub"><strong>1078</strong> postings · <strong>174</strong> new since the previous update</div>
 
 <details class="legend"><summary>What the labels mean</summary><ul>
@@ -5462,9 +5464,12 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:v
 </tr>
 </tbody></table>
 
-<footer>Sources: LinkedIn (public job search), StepStone, EURAXESS, NF-POGO Alumni Network (NANO), hh.ru, and the career pages of German marine research institutes (AWI, GEOMAR, Hereon, ZMT, IOW, MARUM, Senckenberg, BSH). Collected automatically once a week; a posting may already be closed. Not affiliated with any of these sites.</footer>
+<footer>Sources: LinkedIn (public job search), StepStone, EURAXESS, NF-POGO Alumni Network (NANO), hh.ru, and the career pages of German marine research institutes (AWI, GEOMAR, Hereon, ZMT, IOW, MARUM, Senckenberg, BSH). Collected automatically once a week; a posting may already be closed. Not affiliated with any of these sites. Contact: <a class="mail" data-u="rene.xian" data-d="gmail.com" href="#">rene.xian [at] gmail.com</a></footer>
 </div>
 <script>
+(function(){
+ [].forEach.call(document.querySelectorAll('a.mail'),function(a){var m=a.getAttribute('data-u')+'@'+a.getAttribute('data-d');a.href='mailto:'+m;a.textContent=m;});
+})();
 (function(){
  var $=function(id){return document.getElementById(id)};
  var q=$('q'),c=$('country'),k=$('kind'),tp=$('topic'),ct=$('cit'),lg=$('lang'),n=$('onlynew'),cd=$('code'),cnt=$('count');
